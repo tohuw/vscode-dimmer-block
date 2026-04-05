@@ -1,0 +1,86 @@
+{
+	"name": "vscode-dimmer-block",
+	"displayName": "Dimmer Block",
+	"description": "Highlights the current paragraph or code block, dims the rest. Perfect for focused writing and coding.",
+	"version": "3.0.0",
+	"publisher": "tohuw",
+	"engines": {
+		"vscode": "^1.75.0"
+	},
+	"icon": "images/icon.png",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/tohuw/vscode-dimmer-block.git"
+	},
+	"bugs": {
+		"url": "https://github.com/tohuw/vscode-dimmer-block/issues"
+	},
+	"license": "MIT",
+	"categories": [
+		"Other"
+	],
+	"keywords": [
+		"dimmer",
+		"focus",
+		"writing",
+		"markdown",
+		"limelight",
+		"highlight",
+		"paragraph"
+	],
+	"activationEvents": [
+		"*"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "dimmer.ToggleDimmer",
+				"title": "Toggle Dimmer"
+			}
+		],
+		"configuration": {
+			"properties": {
+				"dimmer.enabled": {
+					"default": false,
+					"type": "boolean",
+					"description": "When set to true, the extension will dim non-selected text."
+				},
+				"dimmer.toggleDimmerCommandScope": {
+					"default": "user",
+					"type": "string",
+					"enum": [
+						"user",
+						"workspace"
+					],
+					"description": "Decides whether the Toggle Dimmer command will affect user (global) or workspace (local) settings."
+				},
+				"dimmer.opacity": {
+					"default": 50,
+					"type": "number",
+					"description": "An integer between 0 and 100 for the opacity percentage of dimmed text."
+				},
+				"dimmer.context": {
+					"default": 0,
+					"type": "number",
+					"description": "Number of extra lines above and below the current block to keep highlighted."
+				},
+				"dimmer.delay": {
+					"default": 0,
+					"type": "number",
+					"description": "Delay in milliseconds before dimming updates, to reduce flickering during rapid cursor movement."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./"
+	},
+	"devDependencies": {
+		"@types/node": "^18.0.0",
+		"@types/vscode": "^1.75.0",
+		"typescript": "^5.0.0"
+	}
+}
